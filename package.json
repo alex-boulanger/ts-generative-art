@@ -1,0 +1,24 @@
+{
+  "name": "generative",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "sh -c 'sketch=\"$1\"; test -n \"$sketch\" || { echo \"Usage: bun dev <sketch-name>\"; exit 1; }; shift; fragment run \"sketches/${sketch%.ts}.ts\" \"$@\"' --",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "fragment-tools": "^0.2.15",
+    "prettier": "^3.9.6"
+  },
+  "dependencies": {
+    "@types/three": "^0.185.4",
+    "p5": "^1.11.10",
+    "three": "^0.185.1"
+  }
+}
