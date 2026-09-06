@@ -24,6 +24,8 @@ const greyscale = [
   "#FFFFFF",
 ]
 
+export const colorNames = ["black", "white", "grey", "blue", "red", "orange", "green"] as const
+
 export const palette = {
   color,
   ink,
@@ -35,6 +37,7 @@ export function getColor(name: string, intensity = 0) {
 
   if (name === "black") return ink.dark
   if (name === "white") return ink.light
+  if (name === "grey") return greyscale[Math.min(index * 2 + 1, 8)]
   if (name === "blue") return color.blue[index]
   if (name === "red") return color.red[index]
   if (name === "orange") return color.orange[index]
