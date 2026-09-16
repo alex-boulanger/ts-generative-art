@@ -1,10 +1,10 @@
 import { createAccentField } from "../sketches/dithered-landscape/accents"
 import { createHeightfieldSampler } from "../lib/heightfield"
 import { pickGlyph, type MarkColors, type MarkFrame } from "../lib/marks"
+import { initialColors, randomizeColors } from "../lib/palettes"
 import { landscapeNames, landscapes, deriveComposition } from "../sketches/dithered-landscape/landscapes"
 import { modeNames, modes, type ModeName } from "../sketches/dithered-landscape/modes"
 import { createLandscapeScene } from "../sketches/dithered-landscape/scene"
-import { initialColors, randomizeColors } from "../sketches/dithered-landscape/palette"
 import { getSketchDiagnostics, props } from "../sketches/dithered-landscape"
 
 const failures: string[] = []

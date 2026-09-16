@@ -2,14 +2,28 @@ import type { TerrainSample } from "./heightfield"
 import { clamp, hash2 } from "./random"
 
 export type MarkColors = { background: string; ink: string; accent: string; lightOnDark: boolean }
-export type MarkFrame = {
-  samples: readonly TerrainSample[]
+
+/** Everything a threshold needs: one luminance and one pigment value per grid cell. */
+export type DitherFrame = {
   density: readonly number[]
   /** Pigment coverage, from 0 to 1, independent of luminance. */
   accents: readonly number[]
+  /** Width of the window the frame describes, which is the stride of both arrays. */
   columns: number
+  /** Where that window sits on the grid, for frames that cover part of the canvas. */
+  columnOffset?: number
+  rowOffset?: number
+}
+export type MarkFrame = DitherFrame & {
+  samples: readonly TerrainSample[]
   rows: number
 }
+export type DitherRenderer = (
+  context: CanvasRenderingContext2D,
+  frame: DitherFrame,
+  cell: number,
+  colors: MarkColors,
+) => void
 export type MarkRenderer = (
   context: CanvasRenderingContext2D,
   frame: MarkFrame,
@@ -23,11 +37,11 @@ const bayer8 = [
   37, 21,
 ]
 
-export const drawBayer: MarkRenderer = (context, frame, cell, colors) => {
-  const { density, accents, columns } = frame
+export const drawBayer: DitherRenderer = (context, frame, cell, colors) => {
+  const { density, accents, columns, columnOffset = 0, rowOffset = 0 } = frame
   for (let index = 0; index < density.length; index++) {
-    const column = index % columns
-    const row = Math.floor(index / columns)
+    const column = (index % columns) + columnOffset
+    const row = Math.floor(index / columns) + rowOffset
     const threshold = (bayer8[(row % 8) * 8 + (column % 8)] + 0.5) / bayer8.length
     const active = density[index] > threshold
 

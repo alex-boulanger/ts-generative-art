@@ -1,8 +1,9 @@
 import type { Props, Rendering, Update } from "@fragment/types"
 
+import { initialColors, randomizeColors } from "@/lib/palettes"
+
 import { landscapeNames, resolveLandscape } from "./dithered-landscape/landscapes"
 import { modeNames, modes, resolveMode } from "./dithered-landscape/modes"
-import { initialColors, randomizeColors } from "./dithered-landscape/palette"
 import { createLandscapeScene } from "./dithered-landscape/scene"
 
 export { getSketchDiagnostics } from "./dithered-landscape/diagnostics"

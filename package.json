@@ -6,6 +6,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "sh -c 'sketch=\"$1\"; test -n \"$sketch\" || { echo \"Usage: bun dev <sketch-name>\"; exit 1; }; shift; fragment run \"sketches/${sketch%.ts}.ts\" \"$@\"' --",
     "check:landscape": "bun scripts/check-dithered-landscape.ts",
+    "check:type": "bun scripts/check-modular-type.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
