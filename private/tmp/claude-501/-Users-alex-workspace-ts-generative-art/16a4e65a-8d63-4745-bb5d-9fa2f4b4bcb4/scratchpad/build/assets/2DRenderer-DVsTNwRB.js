@@ -1,1 +1,0 @@
-var e=({canvas:e})=>{let t=e.getContext(`2d`);if(!t)throw Error(`Cannot get CanvasRenderingContext2D from canvas`);return{canvas:e,context:t}},t=({canvas:e,width:t,height:n,pixelRatio:r})=>{e.width=t*r,e.height=n*r,e.style.width=`${t}px`,e.style.height=`${n}px`};export{e as onMountPreview,t as onResizePreview};
